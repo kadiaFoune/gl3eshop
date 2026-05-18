@@ -3,7 +3,7 @@ import {produits} from "../js/stock";
 import BadgeProduit from "./BadgeProduit";
 import { useState } from "react";
 
-function Home(){
+function Home({panier, setPanier}){
     const [filter, setFilter] = useState({
  nom: '',
  cat: 'Tout',
@@ -15,6 +15,8 @@ function Home(){
  const { name, value } = e.target
  setFilter({ ...filter, [name]: value })
 }
+
+
 
 const produitsFiltres = produits.filter((produit) => {
  const nomMatch = produit.nom.toLowerCase().includes(filter.nom.toLowerCase())
@@ -30,7 +32,12 @@ const produitsFiltres = produits.filter((produit) => {
             <section id="produits">
                 <div id="produits-liste">
                     {produitsFiltres.map(produit =>(
-                        <BadgeProduit key={produit.id} produit={produit}/>
+                       <BadgeProduit
+                      key={produit.id}
+                      produit={produit}
+                      panier={panier}
+                      setPanier={setPanier}
+                     />
                     ))}
                     <div className="produit-badge">
                         <div className="produit-image">

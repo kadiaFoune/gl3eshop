@@ -1,13 +1,20 @@
 import React from "react";
 import Home from "./Home";
 import user_avatar from "../img/user.png";
+import { NavLink } from "react-router-dom";
 
-function Header(){
-    function userMenuToggle(event) {
+function Header({panier}){
+   
+ function userMenuToggle(event) {
  const menu = document.querySelector('.menu')
  event.preventDefault()
  menu.classList.toggle('active')
+
+ 
 }
+const panierQte = panier.reduce(
+ (nbr, item) => nbr + item.qte, 0
+    )
     return (
          <header>
             <div id="header-top">
@@ -25,8 +32,8 @@ function Header(){
                         </div>
                         <div className="menu">
                             <ul>
-                                <li><a href="connexion.html"><ion-icon name="log-in-outline"></ion-icon>Connexion</a></li>
-                                <li><a href="inscription.html"><ion-icon name="person-add-outline"></ion-icon>Inscription</a></li>
+                                <li><NavLink to="/connexion"  ><ion-icon name="log-in-outline"></ion-icon>Connexion</NavLink></li>
+                                <li><NavLink to="/inscription"  ><ion-icon name="person-add-outline"></ion-icon>Inscription</NavLink></li>
                                 <li><a href="#"><ion-icon name="person-outline"></ion-icon>Profile</a></li>
                                 <li><a href="#"><ion-icon name="cart-outline"></ion-icon>Mes commandes</a></li>
                                 <li><a href="deconnexion.html"><ion-icon name="log-out-outline"></ion-icon>Déconnexion</a></li>
@@ -35,9 +42,11 @@ function Header(){
                     </div>
                     <nav>
                         <ul>
-                            <li><a href="index.html" class="active">Accueil</a></li>
-                            <li><a href="panier.html" class="">Panier (<span id="nav-panier">0</span>)</a></li>
-                            <li><a href="#" class="">Contact</a></li>                        
+                            <li><NavLink to="/" className="">Accueil</NavLink></li>
+                          <li><NavLink to="/panier" className="">
+                            Panier (<span id="nav-panier">{ panierQte }</span>)</NavLink>
+                         </li>
+                            <li><NavLink to="/contact" className="">Contact</NavLink></li>                        
                         </ul>
                     </nav>
                 </div>
