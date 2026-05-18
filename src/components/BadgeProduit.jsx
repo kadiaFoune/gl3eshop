@@ -1,18 +1,19 @@
 import React from "react";
 import { Link } from "react-router-dom";
 function BadgeProduit({produit, panier, setPanier}){
+
     const addToPanier = () => {
         const produitInPanier = panier.find((item) => item.produit.id===produit.id)
- if(produitInPanier) {
- const panierSansProduit = panier.filter((item) => item.produit.id!==produit.id)
- const newPanier = [...panierSansProduit, {produit, qte: produitInPanier.qte+1}]
- setPanier(newPanier)
- }
- else {
- const newPanier = [...panier, {produit, qte: 1}]
- setPanier(newPanier)
- }
- }
+        if(produitInPanier) {
+        const panierSansProduit = panier.filter((item) => item.produit.id!==produit.id)
+        const newPanier = [...panierSansProduit, {produit, qte: produitInPanier.qte+1}]
+        setPanier(newPanier)
+        }
+        else {
+        const newPanier = [...panier, {produit, qte: 1}]
+        setPanier(newPanier)
+        }
+    }
    
     return (
                     <div className="produit-badge">

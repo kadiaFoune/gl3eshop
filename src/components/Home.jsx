@@ -2,7 +2,6 @@ import React from "react";
 import {produits} from "../js/stock";
 import BadgeProduit from "./BadgeProduit";
 import { useState } from "react";
-
 function Home({panier, setPanier}){
     const [filter, setFilter] = useState({
  nom: '',
@@ -10,6 +9,7 @@ function Home({panier, setPanier}){
  prixmin: '',
  prixmax: '',
  })
+
 
  const handleFilterChange = (e) => {
  const { name, value } = e.target
@@ -39,19 +39,6 @@ const produitsFiltres = produits.filter((produit) => {
                       setPanier={setPanier}
                      />
                     ))}
-                    <div className="produit-badge">
-                        <div className="produit-image">
-                            <img src={require("../img/products/product-1.jpg")} alt="Appareil-photo-canon" />
-                        </div>
-                        <div className="produit-details">
-                            <h2>Appareil photo Canon</h2>
-                            <h3>35000 F</h3>
-                        </div>
-                        <div className="produit-bouton">
-                            <button className="ajout-panier-btn" id="1">+Panier</button>
-                            <button className="details-btn" id="1">Détails</button>
-                        </div>
-                    </div>
                 </div>
                 <div id="produits-boutons">
                     <a href="produits.html">Voir plus</a>
