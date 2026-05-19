@@ -8,10 +8,12 @@ import Connexion from './components/Connexion';
 import Inscription from './components/Inscription';
 import Contact from './components/Contact';
 import DetailsProduit from './components/DetailsProduit';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 function App() {
-  const [panier, setPanier] = useState([])
+ const savedPanier = localStorage.getItem('panier')
+ const [panier, setPanier] = useState(savedPanier ? JSON.parse(savedPanier) : [])
+ useEffect(() => {localStorage.setItem('panier', JSON.stringify(panier))}, [panier])
   return (
     <>
     <Router>
