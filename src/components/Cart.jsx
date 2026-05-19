@@ -3,7 +3,32 @@ import btnPlus from "../img/icons/add.png";
 import btnMoins from "../img/icons/minus.png";
 import btnDelete from "../img/icons/delete.png";
 
+
 function Cart({panier, setPanier}){
+    const plusQtePanier = (produit) => {
+ const newPanier = panier.map((item) => {
+ if(item.produit.id===produit.id)
+ return {...item, qte: item.qte+1}
+ return item
+ })
+ setPanier(newPanier)
+ }
+
+ const moinQtePanier = (produit) => {
+ const newPanier = panier.map((item) => {
+ if(item.produit.id===produit.id)
+ if(item.qte>1) return {...item, qte: item.qte-1}
+ return item
+ })
+ setPanier(newPanier)
+ }
+
+ const suppItemPanier = (produit) => {
+ const newPanier = panier.filter(
+ (item) => item.produit.id !== produit.id
+ )
+ setPanier(newPanier)
+ }
     return (
        <main>
             <div id="panier">
@@ -18,7 +43,7 @@ function Cart({panier, setPanier}){
                             <th className="action">Action</th>
                         </tr>
                     </thead>
-                    <tb>
+                    
                     <tbody>
                             {panier.map((item) =>
                             <tr key={item.produit.id}>
@@ -31,14 +56,18 @@ function Cart({panier, setPanier}){
                             <td className="quantite">{item.qte}</td>
                             <td className="total">{item.qte * item.produit.prix}</td>
                             <td className="action">
-                            <button className="plus-panier"><img src={btnPlus}/></button>
-                            <button className="minus-panier"><img src={btnMoins}/></button>
-                            <button className="remove-panier"><img src={btnDelete}/></button>
+                            <button className="plus-panier" onClick={()=>plusQtePanier(item.produit)}>
+                            <img src={btnPlus} alt="Ajouter"/></button>
+                            <button className="minus-panier" onClick={()=>moinQtePanier(item.produit)}>
+                            <img src={btnMoins} alt="Retirer"/></button>
+                            <button className="remove-panier" onClick={()=>suppItemPanier(item.produit)}>
+                            <img src={btnDelete} alt="Supprimer"/></button>
+                            
                             </td>
                             </tr>
                           )}
                     </tbody>
-                    </tb>
+                    
                     <tfoot>
                             <tr>
                             <td colSpan="2" className="grandtotal">GRAND TOTAL (FCFA)</td>
