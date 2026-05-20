@@ -1,34 +1,10 @@
 import React from "react";
-import btnPlus from "../img/icons/add.png";
-import btnMoins from "../img/icons/minus.png";
-import btnDelete from "../img/icons/delete.png";
+import CartItem from "./CartItem";
+import { Link } from "react-router-dom";
 
+ function Cart({panier, setPanier}){
 
-function Cart({panier, setPanier}){
-    const plusQtePanier = (produit) => {
- const newPanier = panier.map((item) => {
- if(item.produit.id===produit.id)
- return {...item, qte: item.qte+1}
- return item
- })
- setPanier(newPanier)
- }
-
- const moinQtePanier = (produit) => {
- const newPanier = panier.map((item) => {
- if(item.produit.id===produit.id)
- if(item.qte>1) return {...item, qte: item.qte-1}
- return item
- })
- setPanier(newPanier)
- }
-
- const suppItemPanier = (produit) => {
- const newPanier = panier.filter(
- (item) => item.produit.id !== produit.id
- )
- setPanier(newPanier)
- }
+ 
     return (
        <main>
             <div id="panier">
@@ -45,27 +21,14 @@ function Cart({panier, setPanier}){
                     </thead>
                     
                     <tbody>
-                            {panier.map((item) =>
-                            <tr key={item.produit.id}>
-                            <td className="photo">
-                            <img src={require(`../img/products/${item.produit.photo}`)}
-                            alt={item.produit.nom} />
-                            </td>
-                            <td className="nom">{item.produit.nom}</td>
-                            <td className="prix">{item.produit.prix}</td>
-                            <td className="quantite">{item.qte}</td>
-                            <td className="total">{item.qte * item.produit.prix}</td>
-                            <td className="action">
-                            <button className="plus-panier" onClick={()=>plusQtePanier(item.produit)}>
-                            <img src={btnPlus} alt="Ajouter"/></button>
-                            <button className="minus-panier" onClick={()=>moinQtePanier(item.produit)}>
-                            <img src={btnMoins} alt="Retirer"/></button>
-                            <button className="remove-panier" onClick={()=>suppItemPanier(item.produit)}>
-                            <img src={btnDelete} alt="Supprimer"/></button>
-                            
-                            </td>
-                            </tr>
-                          )}
+                            {panier.map((item) => (
+                                <CartItem
+                                key={item.produit.id}
+                                item={item}
+                               panier={panier}
+                               setPanier={setPanier}
+                                />
+                            ))}
                     </tbody>
                     
                     <tfoot>
@@ -80,8 +43,14 @@ function Cart({panier, setPanier}){
                     </tfoot>
                 </table>
                     <div id="btns-confirmer-annuler-panier">
-                    <button id="confirmer-payer">Confirmer le panier et payer</button>
-                    <button id="vider-panier">Vider le panier et reprendre</button>
+                    <Link to="/checkout"><button>Confirmer le panier et payer</button></Link>
+                    <button id="vider-panier" 
+                       onClick={() => { 
+                        const confirmation = window.confirm("Voulez-vous vraiment vider le panier ?");
+                        if (confirmation){
+                             setPanier([]);
+                             }}}>Vider le panier et reprendre
+                    </button>
                    </div>
             </div>
         </main>
