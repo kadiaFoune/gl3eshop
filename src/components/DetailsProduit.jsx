@@ -1,10 +1,23 @@
 import React from "react";
-import { produits } from '../js/stock';
 import { Link, useParams } from 'react-router-dom';
+import axios from 'axios';
+import useSWR from 'swr';
+import {APP_URI} from '../conf.js';
 
 function DetailsProduit({panier, setPanier}){
+    
     const {id} = useParams()
- const produit = produits.find((elt) => elt.id===Number(id))
+
+    const getProduit = async () => {
+ const response = await axios.get(`${APP_URI}/produits/${id}`)
+ const { data } = response.data
+ return data
+}
+const { data } = useSWR('produit', getProduit)
+if (!data) return <h2>Chargement du produit en cours...</h2>
+const produit = data
+if (!produit) return <h2>Produit introuvable (404)</h2>
+ 
  const addToPanier = () => {
  const produitInPanier = panier.find((item) => item.produit.id===produit.id)
  if(produitInPanier) {
@@ -17,6 +30,7 @@ function DetailsProduit({panier, setPanier}){
  setPanier(newPanier)
  }
  }
+ 
     return (
          <main>
             <div id="details-photo">
