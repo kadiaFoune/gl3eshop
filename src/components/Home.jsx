@@ -1,14 +1,27 @@
 import React from "react";
-import {produits} from "../js/stock";
+
 import BadgeProduit from "./BadgeProduit";
 import { useState } from "react";
+import axios from 'axios'
+import useSWR from 'swr'
+import {APP_URI} from '../conf.js'
+
 function Home({panier, setPanier}){
+    
     const [filter, setFilter] = useState({
  nom: '',
  cat: 'Tout',
  prixmin: '',
  prixmax: '',
  })
+ const getProduits = async () => {
+ const response = await axios.get(`${APP_URI}/produits`)
+ const { data } = response.data
+ return data
+}
+const { data } = useSWR('produits', getProduits)
+if (!data) return <h2>Chargement des produits en cours...</h2>
+const produits = data
 
 
  const handleFilterChange = (e) => {
@@ -45,7 +58,7 @@ const produitsFiltres = produits.filter((produit) => {
                 </div>
             </section>
             <aside id="filtre">
-                <htmlForm>
+                <form>
                     <div className="htmlForm-group">
                         <label htmlFor="nom">Produit:</label>
                         <input type="research" className="form-control" name="nom" id="nom" placeholder="Que cherchez-vous?" value={filter.nom} onChange={handleFilterChange} />
@@ -71,7 +84,7 @@ const produitsFiltres = produits.filter((produit) => {
                     <div>
                         <button className="btn btn-primary" id="btn-filter">Filtrer les produits</button>
                     </div>
-                </htmlForm>
+                </form>
             </aside>
         </main>
        
