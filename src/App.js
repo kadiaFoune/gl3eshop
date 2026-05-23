@@ -45,7 +45,9 @@ function App() {
          element={user ? <Navigate to="/" /> : <Connexion setUser={setUser} />}
        />
 
-    
+       <Route path='/inscription' element={<Inscription setUser={setUser} />} />
+
+       <Route path='/signup' element={<Inscription setUser={setUser} />} />
 
        <Route path='/contact' element={<Contact />} />
 
