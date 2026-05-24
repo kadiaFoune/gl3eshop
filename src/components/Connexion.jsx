@@ -8,7 +8,7 @@ function Connexion({setUser}){
     const navigate = useNavigate();
 
     const [formData, setFormData] = useState({
-        login: "",
+        email: "",
         password: ""
     });
 
@@ -75,13 +75,13 @@ function Connexion({setUser}){
                 <form onSubmit={handleSubmit}>
 
                     <div>
-                        <label htmlFor="login">Login:</label>
+                        <label htmlFor="email">Email:</label>
 
                         <input
                             type="text"
-                            name="login"
-                            id="login"
-                            value={formData.login}
+                            name="email"
+                            id="email"
+                            value={formData.email}
                             onChange={handleChange}
                         />
                     </div>
@@ -116,6 +116,9 @@ function Connexion({setUser}){
                     </p>
 
                 </form>
+                <NavLink to="/forgot-password">
+                    Mot de passe oublié ?
+                </NavLink>
 
             </div>
 

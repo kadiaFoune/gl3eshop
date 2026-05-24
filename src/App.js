@@ -10,6 +10,7 @@ import Contact from './components/Contact';
 import DetailsProduit from './components/DetailsProduit';
 import { useState, useEffect } from 'react';
 import Checkout from "./components/Checkout";
+import ForgotPassword from "./components/ForgotPassword";
 
 function App() {
 
@@ -61,6 +62,7 @@ function App() {
            return <Navigate to="/" />;
          })()}
        />
+       <Route path="/forgot-password" element={<ForgotPassword />} />
 
      </Routes>
 
