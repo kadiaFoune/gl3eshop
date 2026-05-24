@@ -12,16 +12,7 @@ function Connexion({setUser}){
         password: ""
     });
 
-    // Empêcher accès si déjà connecté
-    useEffect(() => {
-
-        const user = localStorage.getItem("user");
-
-        if(user){
-            navigate("/");
-        }
-
-    }, [navigate]);
+    
 
     const handleChange = (e) => {
 

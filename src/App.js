@@ -17,11 +17,17 @@ function App() {
  const savedPanier = localStorage.getItem('panier')
  const [panier, setPanier] = useState(savedPanier ? JSON.parse(savedPanier) : [])
 
- const [user, setUser] = useState(
-   localStorage.getItem("user")
-     ? JSON.parse(localStorage.getItem("user"))
-     : null
- );
+ const [user, setUser] = useState(null);
+
+useEffect(() => {
+
+   const savedUser = localStorage.getItem("user");
+
+   if(savedUser){
+      setUser(JSON.parse(savedUser));
+   }
+
+}, []);
 
  useEffect(() => {
    localStorage.setItem('panier', JSON.stringify(panier))
@@ -32,7 +38,7 @@ function App() {
    localStorage.removeItem("user");
    setUser(null);
  };
-
+console.log(user);
  return (
    <Router>
      <Header panier={panier} user={user} onLogout={handleLogout} setUser={setUser} />
@@ -40,11 +46,10 @@ function App() {
      <Routes>
 
        <Route path='/' element={<Home panier={panier} setPanier={setPanier} />}/>
-       <Route path='/panier' element={<Cart panier={panier} setPanier={setPanier} />}/>
+      <Route path='/panier'element={<Cart panier={panier}setPanier={setPanier}user={user}/>}/>
 
        <Route path='/connexion'
-         element={user ? <Navigate to="/" /> : <Connexion setUser={setUser} />}
-       />
+         element={user ? <Navigate to="/" /> : <Connexion setUser={setUser} />}/>
 
        <Route path='/inscription' element={<Inscription setUser={setUser} />} />
 
@@ -54,7 +59,7 @@ function App() {
 
        <Route path='/details/:id' element={<DetailsProduit panier={panier} setPanier={setPanier} />} />
 
-       <Route path="/checkout" element={<Checkout />} />
+       <Route path="/checkout" element={user? <Checkout panier={panier} user={user} />: <Navigate to="/connexion" />}/>
 
        <Route path='/deconnexion'
          element={(() => {
