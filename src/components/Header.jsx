@@ -33,7 +33,7 @@ function Header({ panier, user, onLogout }) {
              </h3>
 
              <div className="imgBx">
-               <img src={user_avatar} alt="profil"/>
+          <img src={user?.avatar? user.avatar : user_avatar }alt="profil"/>
              </div>
            </div>
 
@@ -61,10 +61,10 @@ function Header({ panier, user, onLogout }) {
                {user && (
                  <>
                    <li>
-                     <a href="#">
+                    <NavLink to="/profil">
                        <ion-icon name="person-outline"></ion-icon>
                        Profil
-                     </a>
+                     </NavLink>
                    </li>
 
                    <li>

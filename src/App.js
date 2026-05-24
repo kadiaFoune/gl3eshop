@@ -11,7 +11,7 @@ import DetailsProduit from './components/DetailsProduit';
 import { useState, useEffect } from 'react';
 import Checkout from "./components/Checkout";
 import ForgotPassword from "./components/ForgotPassword";
-
+import Profil from "./components/Profil";
 function App() {
 
  const savedPanier = localStorage.getItem('panier')
@@ -63,8 +63,7 @@ function App() {
          })()}
        />
        <Route path="/forgot-password" element={<ForgotPassword />} />
-
-     </Routes>
+       <Route path="/profil" element={user? <Profil user={user} setUser={setUser} />  : <Navigate to="/connexion" />}/></Routes>
 
      <Footer/>
    </Router>
