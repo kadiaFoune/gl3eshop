@@ -12,6 +12,8 @@ import { useState, useEffect } from 'react';
 import Checkout from "./components/Checkout";
 import ForgotPassword from "./components/ForgotPassword";
 import Profil from "./components/Profil";
+import MesCommandes from "./components/MesCommandes";
+import CommandeDetails from "./components/CommandeDetails";
 function App() {
 
  const savedPanier = localStorage.getItem('panier')
@@ -68,8 +70,11 @@ console.log(user);
          })()}
        />
        <Route path="/forgot-password" element={<ForgotPassword />} />
-       <Route path="/profil" element={user? <Profil user={user} setUser={setUser} />  : <Navigate to="/connexion" />}/></Routes>
-
+       <Route path="/profil" element={user? <Profil user={user} setUser={setUser} />  : <Navigate to="/connexion" />}/>
+       <Route path="/mes-commandes" element={<MesCommandes user={user} />} />
+       <Route path="/commandes/:id" element={<CommandeDetails />} />
+        
+       </Routes>
      <Footer/>
    </Router>
  );

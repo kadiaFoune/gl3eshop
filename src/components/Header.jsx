@@ -68,10 +68,10 @@ function Header({ panier, user, onLogout }) {
                    </li>
 
                    <li>
-                     <a href="#">
+                  <NavLink to="/mes-commandes">
                        <ion-icon name="cart-outline"></ion-icon>
                        Mes commandes
-                     </a>
+                     </NavLink>
                    </li>
 
                    <li>
@@ -111,7 +111,7 @@ function Header({ panier, user, onLogout }) {
                     <marquee behavior direction>
                     Livraison partout au Mali. Satisfait ou remboursé sur 3 jours !
                     </marquee>
-                    <a href="produits.html" class="bouton_rouge">Voir les produits <img src={require("../img/icons/fleche.png")} alt="" /></a>
+                    <a href="produits.html" className="bouton_rouge">Voir les produits <img src={require("../img/icons/fleche.png")} alt="" /></a>
                 </div>
             </div>
 
