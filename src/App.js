@@ -14,6 +14,7 @@ import ForgotPassword from "./components/ForgotPassword";
 import Profil from "./components/Profil";
 import MesCommandes from "./components/MesCommandes";
 import CommandeDetails from "./components/CommandeDetails";
+import Paiement from "./components/Paiement";
 function App() {
 
  const savedPanier = localStorage.getItem('panier')
@@ -61,9 +62,8 @@ console.log(user);
 
        <Route path='/details/:id' element={<DetailsProduit panier={panier} setPanier={setPanier} />} />
 
-       <Route path="/checkout" element={user? <Checkout panier={panier} user={user} />: <Navigate to="/connexion" />}/>
-
-       <Route path='/deconnexion'
+       <Route
+         path="/checkout"element={user? ( <Checkout panier={panier}user={user}setPanier={setPanier}  /> ): <Navigate to="/connexion" />}/><Route path='/deconnexion'
          element={(() => {
            localStorage.removeItem("user");
            return <Navigate to="/" />;
@@ -73,7 +73,7 @@ console.log(user);
        <Route path="/profil" element={user? <Profil user={user} setUser={setUser} />  : <Navigate to="/connexion" />}/>
        <Route path="/mes-commandes" element={<MesCommandes user={user} />} />
        <Route path="/commandes/:id" element={<CommandeDetails />} />
-        
+        <Route path="/paiement" element={<Paiement />} />
        </Routes>
      <Footer/>
    </Router>

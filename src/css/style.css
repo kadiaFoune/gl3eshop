@@ -754,3 +754,125 @@ nav li{
     color: #777;
     font-size: 14px;
 }
+
+.paiement-container {
+    width: 100%;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.paiement-title {
+    font-size: 32px;
+    margin-bottom: 10px;
+    font-family: Dayrom, serif;
+    color: #2d3e50;
+}
+
+.paiement-total {
+    font-size: 18px;
+    margin-bottom: 25px;
+    color: #444;
+}
+
+/* GRID DES MODES */
+.paiement-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    width: 100%;
+    max-width: 800px;
+}
+
+/* CARD */
+.paiement-card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0px 3px 10px rgba(0,0,0,0.08);
+    cursor: pointer;
+    transition: 0.3s;
+    border: 2px solid transparent;
+    text-align: center;
+}
+
+.paiement-card h3 {
+    margin: 0;
+    font-size: 18px;
+    color: #333;
+}
+
+.paiement-card p {
+    font-size: 13px;
+    color: #777;
+    margin-top: 8px;
+}
+
+.paiement-card:hover {
+    transform: translateY(-5px);
+}
+
+/* SELECTED CARD */
+.paiement-card.active {
+    border: 2px solid cornflowerblue;
+    box-shadow: 0px 5px 15px rgba(100, 149, 237, 0.3);
+}
+
+/* FOOTER BUTTON */
+.paiement-footer {
+    margin-top: 30px;
+}
+
+.paiement-footer button {
+    background: linear-gradient(135deg, cornflowerblue, #3b6edc);
+    color: white;
+    border: none;
+    padding: 14px 40px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.paiement-footer button:hover {
+    transform: scale(1.05);
+    opacity: 0.9;
+}
+
+.paiement-list {
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* ITEM */
+.paiement-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 15px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+/* HOVER */
+.paiement-item:hover {
+    border-color: cornflowerblue;
+}
+
+/* RADIO */
+.paiement-item input {
+    accent-color: cornflowerblue;
+}
+
+/* SELECTED */
+.paiement-item.active {
+    border: 2px solid cornflowerblue;
+    background: #f5f9ff;
+}

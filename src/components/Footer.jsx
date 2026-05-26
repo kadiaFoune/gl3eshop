@@ -11,11 +11,11 @@ function Footer(){
             </div>
             <div id="reseaux-sociaux">
                 <h2>Nous suivre ?</h2>
-                <p><img src="img/icons/facebook.png" alt="Facebook"/>
-                    <img src="img/icons/twitter.png" alt="Twitter"/>
-                    <img src="img/icons/vimeo.png" alt="Vimeo"/>
-                    <img src="img/icons/flickr.png" alt="Flickr"/>
-                    <img src="img/icons/rss.png" alt="RSS"/>
+                <p><img src={require("../img/icons/facebook.png")} alt="Facebook"/>
+                    <img src={require("../img/icons/twitter.png")} alt="Twitter"/>
+                    <img src={require("../img/icons/vimeo.png")} alt="Vimeo"/>
+                    <img src={require("../img/icons/flickr.png")} alt="Flickr"/>
+                    <img src={require("../img/icons/rss.png")} alt="RSS"/>
                 </p>
             </div>
             <div id="copyright">

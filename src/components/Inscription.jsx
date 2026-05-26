@@ -3,13 +3,14 @@ import { NavLink, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { APP_URI } from "../conf";
 
-function Inscription(setUser){
+function Inscription({setUser}){
 
     const navigate = useNavigate()
 
     const [email, setEmail] = useState("")
     const [password, setPassword] = useState("")
     const [password2, setPassword2] = useState("")
+    const [secret, setSecret] = useState("")
 
     const handleSubmit = async (e) => {
 
@@ -24,7 +25,8 @@ function Inscription(setUser){
 
             const response = await axios.post(`${APP_URI}/inscription`, {
                 email,
-                password
+                password,
+                secret
             })
 
            if(response.data.status){
@@ -39,11 +41,10 @@ function Inscription(setUser){
 }
 
         } catch(error){
+    console.log(error.response?.data);
 
-            console.log(error)
-
-            alert("Erreur lors de l'inscription")
-        }
+    alert(error.response?.data?.message || "Erreur lors de l'inscription");
+}
     }
 
     return (
@@ -82,6 +83,14 @@ function Inscription(setUser){
                             onChange={(e)=>setPassword2(e.target.value)}
                         />
                     </div>
+                    <div>
+    <label>Mot secret :</label>
+
+    <input
+                type="text"
+                value={secret}
+                onChange={(e)=>setSecret(e.target.value)}/>
+             </div>
 
                     <div>
                         <input

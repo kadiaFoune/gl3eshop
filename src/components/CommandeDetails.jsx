@@ -92,11 +92,14 @@ function CommandeDetails() {
                 </table>
 
                 <div id="btns-confirmer-annuler-panier">
-
+                {commande.status === "PAYE" && (
+                    <p style={{ color: "green", fontWeight: "bold" }}>
+                        ✔ Cette commande a déjà été confirmée
+                    </p>
+                )}
                     <button
-                        onClick={() => navigate("/checkout")}
-                    >
-                        Procéder au paiement
+                        onClick={() => navigate("/paiement", { state: commande })}>
+                         Procéder au paiement
                     </button>
 
                 </div>

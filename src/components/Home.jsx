@@ -1,10 +1,10 @@
 import React from "react";
-
 import BadgeProduit from "./BadgeProduit";
 import { useState } from "react";
-import axios from 'axios'
-import useSWR from 'swr'
-import {APP_URI} from '../conf.js'
+import axios from 'axios';
+import useSWR from 'swr';
+import {APP_URI} from '../conf.js';
+
 
 function Home({panier, setPanier}){
     
@@ -14,7 +14,8 @@ function Home({panier, setPanier}){
  prixmin: '',
  prixmax: '',
  })
- const getProduits = async () => {
+ 
+const getProduits = async () => {
  const response = await axios.get(`${APP_URI}/produits`)
  const { data } = response.data
  return data
@@ -22,7 +23,6 @@ function Home({panier, setPanier}){
 const { data } = useSWR('produits', getProduits)
 if (!data) return <h2>Chargement des produits en cours...</h2>
 const produits = data
-
 
  const handleFilterChange = (e) => {
  const { name, value } = e.target
@@ -92,3 +92,10 @@ const produitsFiltres = produits.filter((produit) => {
 }
 
 export default Home;
+
+
+
+
+
+
+

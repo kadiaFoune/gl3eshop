@@ -1,30 +1,55 @@
 import React from "react";
 
 function Contact(){
+
     return (
+
         <main>
-            <div id="contact-form">
+
+            <div id="auth-form">
+
                 <h2>Contactez-nous</h2>
 
-                <form method="post" action="">
+                <form>
+
                     <div>
-                        <label htmlFor="nom">Nom:</label>
-                        <input type="text" name="nom" id="nom" />
+                        <label htmlFor="nom">Nom :</label>
+
+                        <input
+                            type="text"
+                            name="nom"
+                            id="nom"
+                        />
                     </div>
 
                     <div>
-                        <label htmlFor="email">Email:</label>
-                        <input type="email" name="email" id="email" />
+                        <label htmlFor="email">Email :</label>
+
+                        <input
+                            type="email"
+                            name="email"
+                            id="email"
+                        />
                     </div>
 
                     <div>
-                        <label htmlFor="sujet">Sujet:</label>
-                        <input type="text" name="sujet" id="sujet" />
+                        <label htmlFor="sujet">Sujet :</label>
+
+                        <input
+                            type="text"
+                            name="sujet"
+                            id="sujet"
+                        />
                     </div>
 
                     <div>
-                        <label htmlFor="message">Message:</label>
-                        <textarea name="message" id="message"></textarea>
+                        <label htmlFor="message">Message :</label>
+
+                        <textarea
+                            name="message"
+                            id="message"
+                            rows="5"
+                        ></textarea>
                     </div>
 
                     <div>
@@ -34,16 +59,22 @@ function Contact(){
                             className="submit-btn"
                         />
                     </div>
+
                 </form>
+
             </div>
 
-            <div id="contact-img">
+            <div id="auth-img">
+
                 <img
                     src={require("../img/auth_img.png")}
                     alt="Image contact"
                 />
+
             </div>
+
         </main>
     );
 }
+
 export default Contact;
